@@ -1,2 +1,12 @@
+# --- local dev ---
 fastapi
 uvicorn[standard]
+
+# --- shared (local + lambda) ---
+boto3          # AWS SDK: Athena + S3
+openai>=1.0    # Gen AI reasoning
+pydantic>=2.0  # data models
+
+# --- testing ---
+pytest
+httpx          # FastAPI test client

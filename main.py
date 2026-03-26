@@ -1,18 +1,17 @@
+"""Local development server only. Cloud deployment uses lambda/handler.py."""
+import importlib
+
 from fastapi import FastAPI
-from pydantic import BaseModel
 
-app = FastAPI(title="airebels-aga API", version="1.0.0")
+# 'lambda' is a Python reserved word, so we load the module dynamically
+_lambda_mod = importlib.import_module("lambda.handler")
+lambda_handler = _lambda_mod.handler
 
-
-class Item(BaseModel):
-    name: str
-    description: str | None = None
-    price: float
-
-
-@app.get("/")
-def root():
-    return {"message": "Welcome to airebels-aga API"}
+app = FastAPI(
+    title="AGA Recommendations API",
+    version="1.0.0",
+    description="Local dev wrapper — mimics API Gateway calling the Lambda handler.",
+)
 
 
 @app.get("/health")
@@ -20,11 +19,9 @@ def health_check():
     return {"status": "ok"}
 
 
-@app.get("/items/{item_id}")
-def get_item(item_id: int):
-    return {"item_id": item_id, "name": f"Item {item_id}"}
+@app.get("/v1/recommendations/{cliente_id}")
+def get_recommendations(cliente_id: str):
+    event = {"pathParameters": {"cliente_id": cliente_id}}
+    result = lambda_handler(event, {})
+    return result
 
-
-@app.post("/items")
-def create_item(item: Item):
-    return {"message": "Item created", "item": item}
