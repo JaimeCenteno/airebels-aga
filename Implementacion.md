@@ -1,4 +1,30 @@
 
+## El Problema
+
+Un vendedor de campo de **Embotelladora AGA** tiene menos de 7 minutos por cliente para generar un pedido. Su trabajo es 100% reactivo: llega al punto de venta, pregunta "¿qué necesita?", toma el pedido y se va.
+
+**Los datos existen**, pero están aislados en la nube. Historial de compras, productos del catálogo, contexto geográfico, datos demográficos... todo está disponible, pero el vendedor no tiene acceso a esa inteligencia en el momento crítico.
+
+El resultado: **oportunidades de venta perdidas cada día**.
+
+---
+
+## Reto
+
+Construir un **sistema de recomendaciones inteligentes** que transforme al vendedor de reactivo a proactivo.
+
+### Objetivo
+
+Crear una **API REST desplegada en la nube** que:
+
+1. Recibe un ID de cliente
+2. Analiza su historial de compras (SQL sobre datos transaccionales)
+3. Aplica reglas de negocio inteligentes (cross-selling, up-selling, gap-filling)
+4. Enriquece la decisión con contexto externo (APIs de clima, lugares, demografía, etc.)
+5. Formar un por que a la recomendacion mediante Gen AI
+6. Devuelve recomendaciones accionables en JSON
+
+
 ### Implementacion
 
 * README.md con instrucciones de uso y repositorio en Github
