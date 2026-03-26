@@ -52,6 +52,7 @@
   * Historico de ventas
     * Presentacion
   * Tipo de producto mas vendido
+  * Productos comprados y la ultima vez que los compro
 * Funcion para identificar los mejores productos por:
   * Tipo de cliente
   * Region
@@ -59,9 +60,9 @@
   * Popularidad
 * Queries y funciones con sugerencias:
   * Lista de productos, contexto y oportunidad de incremento
-    * Upscaling () - Seleccionar el producto con mayor de incremento de margen y con presentacion mas grande?
+    * Upselling () - Seleccionar el producto con mayor de incremento de margen y con presentacion mas grande?
     * Cross-selling () - Producto mas vendido y de ahi sugerir opciones
     * Recuperacion (producto y ultima vente de dicho producto) - Delimitar al producto que represente mayor ganancia (evemtualmente mejorar sugerencia tal vez considerando ultima vez que se sugirio)
     * Contexto temporal - Clasificar producto por estacion, temperatura, popularidad?
     * Contexto geografico - Recomendar productos en tendencia dentro de una region delimitada en area (2km?)
-  * Alimentar la GenAI con los resultados (upscaling,etc. increment de venta y contexto)
+  * Alimentar la GenAI con los resultados (upselling,etc. increment de venta y contexto)
